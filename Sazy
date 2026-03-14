@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Sazy</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(1#42445A35deg, #fff5f5 0%, #fed7e2 100%);
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px 25px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(233, 30, 99, 0.15);
+            max-width: 85%;
+            border: 2px solid #f687b3;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        h1 { 
+            color: #d53f8c; 
+            font-size: 28px; 
+            margin-bottom: 10px;
+        }
+
+        .name-tag {
+            background: #f687b3;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 50px;
+            display: inline-block;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        
+        p {
+            color: #4a5568;
+            line-height: 1.8;
+            font-size: 19px;
+            font-weight: 500;
+        }
+
+        .emoji-float { font-size: 55px; margin-bottom: 15px; animation: bounce 2s infinite; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+        /* Floating Hearts */
+        .heart {
+            position: absolute;
+            color: #f687b3;
+            font-size: 20px;
+            animation: floatUp 4s linear forwards;
+            pointer-events: none;
+        }
+
+        @keyframes floatUp {
+            to { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="emoji-float">🥺🌹</div>
+        <div class="name-tag">For Sazy Madam</div>
+        <h1>Really Sorry!</h1>
+        <p>Mujhe maaf kr doo <b>Sazy</b>...<br>
+           Ki mai haar baar manane nahi aaya aur aap he aayi ho, isliye dil se sorry. 🙏✨</p>
+    </div>
+
+    <script>
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤️';
+            heart.classList.add('heart');
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = '100vh';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            heart.style.opacity = Math.random();
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 4000);
+        }
+        setInterval(createHeart, 400);
+    </script>
+</body>
+</html>
